@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>L-ADSS — Train Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    <link href="/static/style.css" rel="stylesheet" />
+    <style>
+        /* small overrides */
+        .status-safe { color:#34d399; } .status-advisory { color:#facc15; } .status-alert { color:#fb7185; }
+        .blink { animation: blinker 1s linear infinite; } @keyframes blinker { 50% { opacity: 0.1; } }
+    </style>
+</head>
+<body class="bg-[#05060a] text-[#e6eef8] font-sans">
+    <div class="max-w-6xl mx-auto p-4">
+        <header class="flex justify-between items-center p-3 bg-gray-900 rounded-lg border-b-4 border-indigo-600">
+            <div>
+                <h1 class="text-2xl font-bold">L-ADSS — Train Client</h1>
+                <p class="text-sm text-indigo-300">Train ID: <span id="train-id"></span></p>
+            </div>
+            <div class="text-right">
+                <div id="clock" class="font-mono text-gray-400"></div>
+            </div>
+        </header>
+
+        <main class="grid grid-cols-3 gap-6 mt-4">
+            <section class="col-span-2 bg-gray-900 rounded-lg p-4">
+                <h2 class="text-gray-400 font-bold">FORWARD VISION SYSTEM (FVS-1) — LIVE FEED</h2>
+                <div class="mt-3 bg-black rounded-lg overflow-hidden aspect-video flex items-center justify-center">
+                    <img id="video-feed" src="https://placehold.co/1280x720/000000/FFFFFF/png?text=CONNECTING..." class="w-full h-full object-cover" alt="forward feed" />
+                </div>
+
+                <div class="mt-4 bg-gray-800 rounded p-3">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="text-sm text-gray-400 font-bold tracking-widest">TRACK HEALTH MONITOR (FLEET-SENSED)</h3>
+                            <p class="text-xs text-gray-500">Aggregated fleet-sensed track health</p>
+                        </div>
+                        <div>
+                            <a href="/download_logs" class="bg-indigo-600 hover:bg-indigo-700 px-3 py-2 rounded text-sm font-semibold">Download EDR CSV</a>
+                        </div>
+                    </div>
+                    <div id="track-heatmap-container" class="mt-3 w-full bg-gray-700 rounded h-9 flex relative overflow-hidden"></div>
+                </div>
+            </section>
+
+            <aside class="bg-gray-900 rounded-lg p-4">
+                <div class="mb-4 bg-gray-800 p-4 rounded text-center">
+                    <div class="text-xs text-gray-400 font-bold tracking-widest">SYSTEM STATUS</div>
+                    <div id="system-status" class="text-3xl font-extrabold mt-2">INIT</div>
+                </div>
+
+                <div class="grid gap-3">
+                    <div class="bg-gray-800 p-3 rounded">
+                        <div class="text-xs text-gray-400 font-bold tracking-widest text-center">PILOT MONITOR</div>
+                        <div class="mt-2 bg-black rounded aspect-video overflow-hidden flex items-center justify-center">
+                            <video id="pilot-monitor-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+                        </div>
+                    </div>
+
+                    <div id="alert-panel" class="bg-gray-800 p-4 rounded text-center border-2 border-transparent">
+                        <div id="alert-content"><div class="text-green-400">No Alerts — Track Clear</div></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-gray-800 p-3 rounded text-center">
+                            <div class="text-xs text-gray-400">SPEED</div>
+                            <div id="speed-display" class="text-2xl font-mono mt-2">-- km/h</div>
+                            <div id="optimal-speed-display" class="text-xs text-green-400 mt-1">AI OPTIMAL: -- km/h</div>
+                        </div>
+                        <div class="bg-gray-800 p-3 rounded text-center">
+                            <div class="text-xs text-gray-400">SIGNAL</div>
+                            <div id="signal-display" class="text-2xl font-mono text-green-400 mt-2">CLEAR</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 p-4 rounded text-center mt-4 advisory-panel">
+                        <h3 class="text-gray-400 font-bold tracking-widest">🚦 Train Speed Advisory Panel</h3>
+                        <h1 id="advisory-speed" class="text-2xl font-mono mt-2">-- km/h</h1>
+                        <ul id="advisory-reasons" class="text-sm text-gray-300 mt-2 space-y-1"></ul>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="col-span-3 bg-gray-900 rounded-lg p-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-gray-300 font-bold">Intelligent Event Data Recorder (Last events)</h3>
+                    <button id="refresh-log-btn" class="bg-indigo-600 px-3 py-2 rounded hover:bg-indigo-700">Refresh</button>
+                </div>
+                <div class="mt-3 bg-black rounded p-2" style="min-height:120px;">
+                    <table class="w-full">
+                        <thead class="text-xs text-gray-500"><tr><th class="p-2 text-left">Time</th><th class="p-2 text-left">Type</th><th class="p-2 text-left">Detail</th></tr></thead>
+                        <tbody id="edr-table-body" class="text-sm text-gray-200"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

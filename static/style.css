@@ -1,0 +1,6 @@
+/* static/style.css (client dashboard) */
+body { font-family: Inter, sans-serif; background:#05060a; color:#e6eef8; }
+a { text-decoration: none; }
+.status-safe { color:#34d399; } .status-advisory { color:#facc15; } .status-alert { color:#fb7185; }
+.blink { animation: blinker 1s linear infinite; } @keyframes blinker { 50% { opacity: 0.1; } }
+.border-blink { animation: borderBlink 1s linear infinite; } @keyframes borderBlink { 50% { box-shadow: 0 0 12px rgba(255,0,0,0.25); } }
