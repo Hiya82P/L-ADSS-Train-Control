@@ -51,3 +51,9 @@ AI/ML: YOLOv8, Mediapipe, OpenCV
 Frontend: HTML5, TailwindCSS, JavaScript 
 Protocols: WebSockets, JSON-based telemetry 
 Development Tools: VS Code, Git, Python virtual environments
+
+<img width="1776" height="979" alt="Screenshot 2025-12-08 153640" src="https://github.com/user-attachments/assets/45323d6f-16ad-46d5-bf7b-eab8a7e1b37c" />
+<img width="1772" height="994" alt="Screenshot 2025-12-08 153322" src="https://github.com/user-attachments/assets/9b8e7784-98e9-4f31-975a-75aad87a1df8" />
+<img width="1817" height="996" alt="Screenshot 2025-12-07 233118" src="https://github.com/user-attachments/assets/181e366d-dab4-407e-8079-64c886173061" />
+
+Live Demo:  https://hiya82p.github.io/L-ADSS-Train-Control/
